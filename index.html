@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="description" content="离线可用的高中有机化学 3D 分子实验室，输入化学式，旋转并探索分子结构。">
+  <title>MOL · 分子实验室</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="分子实验室首页"><span class="brand-icon">m<span>·</span></span><b>MOL<span class="brand-divider">/</span><span class="brand-cn">分子实验室</span></b></a>
+    <nav><span class="nav-current">分子探索</span><button id="help-open" class="text-button">使用指南 <span>↗</span></button></nav>
+    <span class="offline"><i></i> 本地计算 · 无需联网</span>
+  </header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">A LITTLE FORMULA. A WHOLE NEW DIMENSION.</p><h1>把化学式，变成立体的<span>。</span></h1><p class="intro-copy">从课本上的一个符号，到指尖可探索的分子世界。</p></div><div class="course-badge"><span>高中化学</span><strong>13</strong><span>类有机化合物 <i>↘</i></span></div></section>
+    <div class="workspace">
+      <aside class="library">
+        <div class="library-top"><span class="section-label">分子资料库</span><span id="library-total" class="small-count">—</span></div>
+        <form id="search-form"><label class="sr-only" for="query">化学式、结构简式或名称</label><div class="search-field"><span>⌕</span><input id="query" placeholder="输入化学式 / 名称" autocomplete="off" spellcheck="false"><button aria-label="搜索分子" title="搜索分子">↵</button></div><p class="search-caption">试试 C₂H₆O、CH₃COOH 或「苯」</p></form>
+        <div class="filters" id="filters" aria-label="按化合物类别筛选"></div>
+        <div class="list-heading"><span id="list-label">全部分子</span><span id="result-count"></span></div>
+        <div id="search-status" role="status" aria-live="polite"></div>
+        <div id="molecule-list" class="molecule-list" aria-label="分子列表"></div>
+        <div class="library-foot"><span>⌁</span> 好奇心，是最好的催化剂。</div>
+      </aside>
+      <section class="explorer" aria-label="分子探索器">
+        <div class="viewer" id="viewer">
+          <div class="viewer-top"><div><span class="viewer-kicker">INTERACTIVE 3D VIEW</span><div class="viewer-title"><span id="viewer-name">乙醇</span><span id="category-badge">醇</span></div></div><div class="view-actions"><button id="snapshot" aria-label="导出模型图片" title="导出模型图片">↓</button><button id="fullscreen" aria-label="全屏展示模型" title="全屏展示模型">⛶</button></div></div>
+          <canvas id="molecule-canvas" tabindex="0" role="img" aria-label="交互式三维分子模型，拖动旋转，滚轮缩放，方向键旋转"></canvas>
+          <div class="canvas-watermark" aria-hidden="true">MOL.</div>
+          <div class="axis" aria-hidden="true"><svg viewBox="0 0 70 70"><path d="M30 40V9M30 40L58 52M30 40L8 55"/><text x="27" y="8">y</text><text x="60" y="58">x</text><text x="1" y="65">z</text><circle cx="30" cy="40" r="3"/></svg></div>
+          <div class="viewer-bottom"><span><i class="live-dot"></i> <span id="atom-count"></span> 个原子 · <span id="bond-count"></span> 个连接</span><span>拖动旋转 <b>·</b> 滚轮缩放 <b>·</b> 双击复位</span></div>
+        </div>
+        <div class="toolbar"><div class="segmented" aria-label="模型显示方式"><button class="active" data-style="ball" aria-pressed="true">球棍模型</button><button data-style="space" aria-pressed="false">空间填充</button><button data-style="stick" aria-pressed="false">棍状模型</button></div><div class="secondary-tools"><label class="toggle"><input id="hydrogens" type="checkbox" checked><span></span>氢原子</label><label class="toggle"><input id="labels" type="checkbox"><span></span>元素标签</label><button id="rotate" class="tool-button" aria-pressed="false" title="自动旋转">▷ <span>自动旋转</span></button><button id="reset" class="reset-button" title="复位视角" aria-label="复位视角">↺</button></div></div>
+        <div class="details"><div class="molecule-info"><div class="detail-eyebrow">MEET THE MOLECULE <span id="source-type">/ PUBCHEM 3D</span></div><h2 id="detail-name"></h2><p id="english-name"></p><div id="formula" class="large-formula"></div></div><div class="structure-info"><h3>结构小笔记 <span>✧</span></h3><p id="note"></p><div class="stats"><div><span id="weight-label">相对分子质量</span><strong id="weight"></strong></div><div><span>结构简式 / 标识</span><strong id="condensed"></strong></div></div><a id="source-link" target="_blank" rel="noopener noreferrer">查看结构来源 ↗</a></div></div>
+        <div class="element-legend" id="legend"></div>
+      </section>
+    </div>
+    <footer><span>MOL · 让抽象的化学，触手可及。</span><span>内置三维坐标 · 纯前端 · 离线可用 <span class="footer-dot">✳</span></span></footer>
+  </main>
+  <dialog id="help-dialog"><button id="help-close" class="dialog-close" aria-label="关闭指南">×</button><p class="eyebrow">A SMALL GUIDE TO YOUR LAB</p><h2>欢迎来到分子实验室</h2><p>输入中文名称、英文名称、分子式或内置结构简式，按回车查看。支持 Unicode 下标（C₂H₆O）和普通数字（C2H6O）。</p><p><b>同分异构体：</b>同一分子式可能对应不同结构。搜索结果会保留所有匹配项，请在左侧选择，例如 C₄H₁₀ 对应正丁烷与异丁烷。</p><p><b>操作：</b>鼠标拖动旋转，滚轮缩放，双击复位；触屏单指旋转、双指缩放。聚焦模型后可用方向键旋转、+ / − 缩放、0 复位。</p><p><b>覆盖范围：</b>内置 <span id="help-total"></span> 个代表性结构，覆盖 13 类高中有机物。只匹配资料库中的分子，不从任意分子式猜测结构。糖类为特定异构体 / 构象；蛋白质提供氨基酸、二肽及胰岛素示例，不能用通式还原任意蛋白质。</p><p><b>模型说明：</b>小分子采用 PubChem 计算三维坐标，两个长链油脂采用 PubChem 结构经 RDKit 生成的计算构象；胰岛素采用 RCSB PDB 4INS 的 A、B 链晶体坐标。模型为静态构象，不模拟反应或分子运动；球体颜色和大小用于教学展示。</p><p><b>数据与隐私：</b>程序和模型都位于本地，不发送搜索内容。结构来源链接需要联网；日常模型展示无需联网。</p><button class="primary-button" id="help-done">开始探索 ↗</button></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="molecules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
