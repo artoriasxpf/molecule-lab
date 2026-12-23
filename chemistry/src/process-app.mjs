@@ -75,7 +75,7 @@ function renderDetail(){const s=topic.stages[active];text('stageIndex','阶段 '
  $('reactionLink').hidden=!s.reactionId;$('reactionLink').href='./index.html?reaction='+encodeURIComponent(s.reactionId||'');
  $('prev').disabled=active===0;$('next').disabled=active===topic.stages.length-1;
  text('stageCount',topic.stages.length+' 个教学阶段');renderStageList();if(focused)camera();refreshVisual();}
-function choose(p,matches=processes){topic=p;active=0;progress=0;running=false;clock=0;focused=false;cutaway=false;$('progress').value=0;text('progressValue','0%');text('play','▶ 自动导览');
+function choose(p,matches=processes){if(p.id==='bromine'){location.assign('./bromine.html');return;}topic=p;active=0;progress=0;running=false;clock=0;focused=false;cutaway=false;$('progress').value=0;text('progressValue','0%');text('play','▶ 自动导览');
  text('title',p.name);text('category',p.category);text('summary',p.summary);text('question',p.question);text('source',p.source.title);$('source').href=p.source.url;renderThemeList(matches);setViewButtons();rebuildScene();renderDetail();history.replaceState(null,'','?theme='+encodeURIComponent(p.id));}
 function setProgress(p){progress=Math.max(0,Math.min(100,p));$('progress').value=progress;text('progressValue',Math.round(progress)+'%');const i=Math.min(topic.stages.length-1,Math.floor(progress/100*topic.stages.length));if(i!==active){active=i;renderDetail();}refreshVisual();}
 function pause(){running=false;text('play','▶ 自动导览');}
