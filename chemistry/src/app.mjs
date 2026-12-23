@@ -1,0 +1,73 @@
+import * as THREE from 'three';
+import {catalog} from './data/catalog.mjs';
+import {findReactions} from './search.mjs';
+import {findProcesses} from './data/processes.mjs';
+import {createView,conduit} from './scene.mjs';
+import {createExtentModel} from './engine.mjs';
+import * as M from './models/index.mjs';
+const $=id=>document.getElementById(id), palette=['#218ca9','#d88442','#8772b9','#449b81','#bd6570','#557fc2'];
+const sceneNames={precip:'沉淀体系',neutral:'溶液中和',gas:'气体生成',industrial:'工业反应概念',equilibrium:'平衡组成',electro:'电解体系',galvanic:'原电池',organic:'有机组成',solid:'固相变化',symbol:'抽象组成'};
+let selected=catalog.find(x=>x.id==='chloride-precip'),model,view,stage,disposables=[],updateVisual=()=>{},mode='macro',progress=0,playing=false,speed=1,reverse=false,last=0,extentMax=1;
+const letters={H:0xffffff,C:0x37424b,O:0xe14b40,N:0x4777d5};
+function label(text,color='#18343e',w=320,h=76){const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.fillStyle='rgba(255,255,255,.93)';ctx.beginPath();ctx.roundRect(2,2,w-4,h-4,10);ctx.fill();ctx.fillStyle=color;ctx.font='bold 28px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,w/2,h/2,w-18);const map=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map,depthTest:false}));s.scale.set(w/200,h/200,1);return s;}
+function add(asset,x=0,y=0,z=0){asset.object.position.set(x,y,z);stage.add(asset.object);disposables.push(asset);return asset;}
+function caption(text,x,y,z){const a=label(text);a.position.set(x,y,z);stage.add(a);}
+function clean(){if(!stage)return;M.disposeAsset({object:stage});stage=null;disposables=[];updateVisual=()=>{};}
+function makeSpeciesVisual(){const groups=[];const reactions=selected.reactions[0].stoichiometry;const sides=[selected.species.filter(s=>reactions[s.id]<0),selected.species.filter(s=>reactions[s.id]>0)];
+ const known={
+ H2:{atoms:[{element:'H',position:[-.19,0,0]},{element:'H',position:[.19,0,0]}],bonds:[[0,1]]},
+ O2:{atoms:[{element:'O',position:[-.23,0,0]},{element:'O',position:[.23,0,0]}],bonds:[[0,1,2]]},
+ N2:{atoms:[{element:'N',position:[-.23,0,0]},{element:'N',position:[.23,0,0]}],bonds:[[0,1,3]]},
+ H2O:{atoms:[{element:'O',position:[0,0,0]},{element:'H',position:[-.32,.25,0]},{element:'H',position:[.32,.25,0]}],bonds:[[0,1],[0,2]]},
+ CO2:{atoms:[{element:'C',position:[0,0,0]},{element:'O',position:[-.45,0,0]},{element:'O',position:[.45,0,0]}],bonds:[[0,1,2],[0,2,2]]},
+ NH3:{atoms:[{element:'N',position:[0,.15,0]},{element:'H',position:[.35,-.18,0]},{element:'H',position:[-.18,-.18,.31]},{element:'H',position:[-.18,-.18,-.31]}],bonds:[[0,1],[0,2],[0,3]]},
+ CH4:{atoms:[{element:'C',position:[0,0,0]},...[ [1,1,1],[-1,-1,1],[1,-1,-1],[-1,1,-1]].map(p=>({element:'H',position:p.map(v=>v*.22)}))],bonds:[[0,1],[0,2],[0,3],[0,4]]}};
+ sides.forEach((side,j)=>{caption(j===0?'反应物':'生成物',j===0?-2:2,3.05,0);side.forEach((s,i)=>{const x=j===0?-2:2,z=(i-(side.length-1)/2)*1.35;const g=new THREE.Group();g.position.set(x,1.35,z);stage.add(g);let visual;
+ if(mode==='micro'&&known[s.id])visual=M.createMolecule({id:s.id,...known[s.id],scale:1.25}).object;
+ else {visual=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color:palette[selected.species.indexOf(s)%palette.length],roughness:.42});visual.add(new THREE.Mesh(new THREE.SphereGeometry(.32,24,16),mat));}
+ g.add(visual);const t=label(s.id);t.position.y=-.65;g.add(t);groups.push({s,g,visual});});});
+ const arrow=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(-.75,1.3,0),1.5,0x397782,.28,.22);stage.add(arrow);
+ updateVisual=state=>{for(const {s,visual} of groups){const scale=Math.max(0,Math.min(1,state.amounts[s.id]/Math.abs(reactions[s.id])));visual.visible=scale>.002;visual.scale.setScalar(.65+.35*scale);visual.rotation.y=progress/100*2;}};$('sceneNote').textContent='物种符号与部分已定义小分子的球棍示意；其他球体代表物种，不代表真实分子几何。';
+}
+function buildScene(){if(!view)return;clean();stage=new THREE.Group();view.scene.add(stage);const kind=selected.scene;
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(18,16),new THREE.MeshStandardMaterial({color:0xdde9eb,roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.07;stage.add(floor);
+ view.camera.position.set(6.6,5.2,8);view.controls.target.set(0,1.05,0);view.controls.update();
+ if(mode==='micro'||['symbol','equilibrium','organic'].includes(kind)){makeSpeciesVisual();return;}
+ if(kind==='industrial'){
+   const a=add(M.createStorageTank({id:'feed',radius:.52,height:1.7,level:.7,cutaway:true}),-2.35);
+   const b=add(M.createReactorTower({id:'reaction',radius:.54,height:2.5,catalystBeds:1,cutaway:true}),0);
+   const c=add(M.createStorageTank({id:'product',radius:.52,height:1.7,level:0,cutaway:true}),2.35);
+   const A=M.worldPort(a,'outlet').position.toArray(),B=M.worldPort(b,'feed').position.toArray(),C=M.worldPort(b,'product').position.toArray(),D=M.worldPort(c,'inlet').position.toArray();const p1=[A,[-1.35,A[1],0],[-1.35,B[1],0],B],p2=[C,[1.35,C[1],0],[1.35,D[1]+.25,0],[D[0],D[1]+.25,0],D];
+   const flow1=add(M.createFlowParticles({points:p1,count:40,radius:.035}));const flow2=add(M.createFlowParticles({points:p2,count:40,radius:.035,color:0xd88a43}));
+   for(const points of [p1,p2])stage.add(conduit(points,.065,0x8fa7b0).mesh);
+   caption('反应物',-2.35,2.1,0);caption('反应区域',0,2.95,0);caption('生成物',2.35,2.1,0);
+   updateVisual=()=>{const f=progress/100;a.setLevel(1-f);c.setLevel(f);flow1.update({time:f*5,intensity:1-f});flow2.update({time:f*5,intensity:f});};$('sceneNote').textContent='简化反应区和物种流转示意，不是实际工艺流程或运行参数。';return;
+ }
+ if(kind==='electro'||kind==='galvanic'){
+   if(kind==='galvanic'){const a=add(M.createGalvanicCell({leftColor:0x9ca7af,rightColor:0xc98751}));caption('锌半电池',-.75,1.85,0);caption('铜半电池',.75,1.85,0);const e=add(M.createFlowParticles({curve:a.wire.curve,color:0xdfb354,count:24,radius:.033}));updateVisual=()=>e.update({time:progress/100*3,intensity:progress<100?1:0});}
+   else {const a=add(M.createElectrolyticCell({width:2.4,height:1.25,depth:1.05}));const ps=add(M.createPowerSupply({width:.9}),0,0,-1.2);caption('电解质体系',0,1.72,0);caption('电源',0,.85,-1.2);for(const [p,q,color] of [['positive','right',0xbd4140],['negative','left',0x26343d]]){const start=M.worldPort(ps,p).position.toArray(),end=M.worldPort(a,q).position.toArray();add(M.createWire({points:[start,[start[0],.72,-1.2],[end[0],end[1]+.25,-.7],end],color}));}const b1=add(M.createBubbles({count:60,radius:.025,vesselRadius:.16,height:.64}),-.72,.19,0),b2=add(M.createBubbles({count:40,radius:.025,vesselRadius:.16,height:.64}),.72,.19,0);updateVisual=()=>{const f=progress/100;ps.setActive(f>0&&f<1);b1.update({time:f*4,intensity:selected.id==='water-electro'?f:0});b2.update({time:f*4,intensity:f*.5});};}
+   $('sceneNote').textContent='电极与电路结构示意；气泡和电子粒子不是实际数量。';return;
+ }
+ view.camera.position.set(3.4,2.75,4.1);view.controls.target.set(0,.95,0);view.controls.update();
+ const solutionColor=selected.id==='copper-precip'?0x70a8d6:selected.id==='iron3-precip'?0xdab378:0xd7e4e6;const b=add(M.createBeaker({radius:.87,height:1.65,level:.60,color:solutionColor}));
+ caption(kind==='solid'?'固体与体系':'溶液体系',0,2.07,0);
+ if(kind==='precip'){let color=0xecece8;if(selected.id==='iron3-precip')color=0x9d4f31;else if(selected.id==='copper-precip')color=0x368ad2;else if(selected.id==='iodide-precip')color=0xe4c84d;else if(selected.id==='bromide-precip')color=0xefe0a6;else if(selected.id==='iron2-precip')color=0xd7e5d7;
+ const a=add(M.createPrecipitate({vesselRadius:.79,height:.85,count:280,color}),0,.09,0);updateVisual=()=>a.update({amount:progress/100,settled:progress/100*.8});$('sceneNote').textContent='固体颗粒表示沉淀形成和沉降的定性趋势；粒子数与真实晶体尺寸无关。';}
+ else if(kind==='gas'){const a=add(M.createBubbles({vesselRadius:.78,height:.88,count:96}),0,.07,0);updateVisual=()=>a.update({time:progress/100*6,intensity:progress===100?0:Math.sin(progress/100*Math.PI)});$('sceneNote').textContent='气泡表示气体生成的总反应过程；气泡数量、速度不代表真实动力学。';}
+ else if(kind==='neutral'){const a=add(M.createDiffusion({bounds:[1.3,.85,1.3],count:120,color:0x4b9cc2}),0,.05,0);updateVisual=()=>a.update({time:progress/100*4,intensity:1-progress/100,spread:.5+.5*progress/100});$('sceneNote').textContent='溶液中反应物消耗的符号示意；不包含实际滴定、pH 或酸碱平衡模型。';}
+ else {const a=add(M.createSolidParticles({vesselRadius:.77,color:selected.id==='hydrate'?0x357cc3:0x92a0a6}),0,.06,0);const c=add(M.createSolidParticles({vesselRadius:.77,color:selected.id==='copper-oxygen'?0x282b2e:0xaaa7a2}),0,.08,0);updateVisual=()=>{a.update({remaining:1-progress/100});c.update({remaining:progress/100});};$('sceneNote').textContent='固态物种由符号颗粒表示；不冒充真实形貌或材料相变过程。';}
+}
+function setProgress(p){progress=Math.max(0,Math.min(100,p));model.reset();const f=progress/100;model.step(1,extentMax*f);const state=model.state();$('progress').value=progress;$('progressValue').textContent=Math.round(progress)+'%';const el=$('amounts');el.replaceChildren();selected.species.forEach((s,i)=>{const row=document.createElement('div');row.className='amount-row';const t=document.createElement('span');t.textContent=s.id;const n=document.createElement('strong');n.textContent=state.amounts[s.id].toFixed(2);const bar=document.createElement('div');bar.className='amount-bar';const fill=document.createElement('i');fill.style.background=palette[i%palette.length];fill.style.width=Math.min(100,state.amounts[s.id]/Math.max(1,Math.abs(selected.reactions[0].stoichiometry[s.id]))*100)+'%';bar.append(fill);row.append(t,n,bar);el.append(row);});if(view)updateVisual(state);drawChart();}
+function drawChart(){const c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth||300,h=c.clientHeight||160,dpr=Math.min(devicePixelRatio,2);if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const l=42,r=w-12,t=14,b=h-25,st=selected.reactions[0].stoichiometry,max=Math.max(...Object.values(st).map(Math.abs));ctx.font='11px system-ui';for(let i=0;i<=4;i++){const y=b-(b-t)*i/4;ctx.strokeStyle='#e3ebee';ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(r,y);ctx.stroke();ctx.fillStyle='#657986';ctx.fillText((max*i/4).toFixed(1),3,y+3);}for(const [i,s] of selected.species.entries()){const start=s.initial,end=start+st[s.id]*extentMax;ctx.strokeStyle=palette[i%palette.length];ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l,b-start/max*(b-t));ctx.lineTo(r,b-end/max*(b-t));ctx.stroke();}const x=l+(r-l)*progress/100;ctx.strokeStyle='#263b48';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,t);ctx.lineTo(x,b);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#657986';ctx.fillText('0%',l,b+17);ctx.fillText('100%',r-29,b+17);}
+function renderList(list){const target=$('reactionList');target.replaceChildren();for(const r of list){const b=document.createElement('button');b.className='reaction-item';b.setAttribute('aria-current',String(r.id===selected.id));const title=document.createElement('b');title.textContent=r.title;const sub=document.createElement('small');sub.textContent=r.equation;b.append(title,sub);b.onclick=()=>select(r,list);target.append(b);}if(!list.length)target.textContent='未收录。请尝试物质名称或化学式；不自动编造未知反应。';}
+function select(r,list=catalog){selected=r;playing=false;reverse=false;$('play').textContent='▶ 播放';model=createExtentModel(r);extentMax=model.state().bounds[1];$('topic').textContent=r.book+' / '+r.topic;$('title').textContent=r.title;$('equation').textContent=r.equation;$('point').textContent=r.point;$('note').textContent=r.note;$('category').textContent=sceneNames[r.scene];$('reversibleNote').hidden=!r.reactions[0].reversible;$('reverse').hidden=!r.reactions[0].reversible;$('reverse').textContent='切换为逆向演示';$('chartLegend').replaceChildren();r.species.forEach((s,i)=>{const n=document.createElement('span');n.style.setProperty('--c',palette[i%palette.length]);n.textContent=s.id;$('chartLegend').append(n);});progress=0;buildScene();setProgress(0);renderList(list);}
+function search(){const list=findReactions(catalog,$('query').value,$('book').value);$('searchStatus').textContent=list.length?'匹配 '+list.length+' 个反应':'没有收录该反应';renderList(list);if(list.length===1)select(list[0],list);else if(list.length>1&&!list.some(r=>r.id===selected.id))select(list[0],list);}
+$('searchForm').onsubmit=e=>{e.preventDefault();const q=$('query').value.trim();const themes=findProcesses(q);if(q&&(themes.some(t=>t.name.replace(/\s/g,'')===q.replace(/\s/g,''))||themes.length===1&&!findReactions(catalog,q,$('book').value).length)){location.href='./process.html?theme='+encodeURIComponent(themes[0].id);return;}search();};$('query').addEventListener('input',()=>{const list=findReactions(catalog,$('query').value,$('book').value);$('searchStatus').textContent=list.length?'匹配 '+list.length+' 个反应':'没有收录该反应';renderList(list);});$('book').onchange=search;
+for(const b of [...new Set(catalog.map(r=>r.book))]){const el=document.createElement('option');el.value=b;el.textContent=b;$('book').append(el);}$('total').textContent=catalog.length+' 条';
+$('play').onclick=()=>{if(!playing&&(!reverse&&progress>=100||reverse&&progress<=0))setProgress(reverse?100:0);playing=!playing;$('play').textContent=playing?'Ⅱ 暂停':'▶ 播放';};
+$('reset').onclick=()=>{playing=false;reverse=false;$('reverse').textContent='切换为逆向演示';$('play').textContent='▶ 播放';setProgress(0);};$('progress').oninput=e=>{playing=false;$('play').textContent='▶ 播放';setProgress(+e.target.value);};$('speed').oninput=e=>{speed=+e.target.value;$('speedValue').textContent=speed.toFixed(2)+'×';};
+$('reverse').onclick=()=>{reverse=!reverse;$('reverse').textContent=reverse?'切换为正向演示':'切换为逆向演示';if(reverse&&progress===0)setProgress(100);};
+for(const k of ['macro','micro'])$(k).onclick=()=>{mode=k;$('macro').classList.toggle('active',k==='macro');$('micro').classList.toggle('active',k==='micro');buildScene();setProgress(progress);};
+$('camera').onclick=()=>{if(view){const close=mode==='macro'&&['precip','neutral','gas','solid'].includes(selected.scene);view.camera.position.set(...(close?[3.4,2.75,4.1]:[6.6,5.2,8]));view.controls.target.set(0,close?.95:1.05,0);view.controls.update();}};
+try{view=createView($('viewport'));}catch(e){$('fallback').hidden=false;console.warn('WebGL unavailable',e);}
+select(catalog.find(r=>r.id===new URLSearchParams(location.search).get('reaction'))||selected,catalog);window.addEventListener('resize',drawChart);function frame(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(playing){const next=progress+(reverse?-1:1)*dt*12*speed;setProgress(next);if(next<=0||next>=100){playing=false;$('play').textContent='▶ 播放';}}view?.render();requestAnimationFrame(frame);}requestAnimationFrame(frame);

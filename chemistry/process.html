@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工业工艺 · 化学空间</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./process.css"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script></head><body>
+<header><div class="brand"><span class="brand-icon">⚗</span><div><b>MOL · 化学空间</b><small>上海高中化学 · 3D 工业课堂</small></div></div><nav class="mode-nav" aria-label="实验室模块"><a href="../index.html">分子探索</a><a href="./index.html">化学反应</a><a href="./process.html" aria-current="page">工业工艺</a></nav><form id="searchForm"><input id="query" autocomplete="off" placeholder="搜索工业主题，如：海水提溴、NH3" aria-label="搜索工业主题"><button type="submit">查找主题</button></form></header>
+<main class="layout process-layout">
+<aside class="library panel"><div class="side-heading"><h2>工业主题</h2><span id="total"></span></div><p id="searchStatus" role="status"></p><div id="processList"></div></aside>
+<section class="work">
+<section class="panel reaction-heading"><div class="eyebrow" id="category"></div><h1 id="title"></h1><p class="process-summary" id="summary"></p><div class="tags"><span>工业工艺</span><span>概念教学模型</span></div></section>
+<section class="panel scene"><div class="scene-header"><div class="tabs"><button id="overview" class="active" aria-pressed="true">全厂总览</button><button id="focus" aria-pressed="false">聚焦设备</button><button id="cutaway" aria-pressed="false">剖视示意</button></div><button id="camera">还原视角</button></div>
+<div class="viewport" id="viewport"><p id="fallback" hidden>WebGL 不可用。可在下方阅读流程并切换阶段。</p></div><div class="flow-legend"><span><i class="main-flow"></i>主物流</span><span><i class="branch-flow"></i>分支物流</span><span><i class="recycle-flow"></i>循环物流</span><span><i class="solid-flow"></i>固体转移</span></div>
+<p class="scene-note" id="sceneNote">点击3D设备或下方阶段卡片查看对应知识。管线为概念连接，不是生产工程图。</p>
+<div class="playback"><button id="play">▶ 自动导览</button><button id="reset">重置</button><label>导览进度 <input type="range" id="progress" min="0" max="100" value="0"><span id="progressValue">0%</span></label></div>
+</section>
+<section class="panel"><div class="side-heading"><h2>工艺阶段</h2><span id="stageCount"></span></div><div id="stages" class="process-stages"></div><h2 class="connection-title">物流连接</h2><div id="connections" class="connections"></div></section>
+</section>
+<aside class="inspector"><section class="panel"><div id="stageIndex" class="eyebrow"></div><h2 id="stageTitle"></h2><div class="stage-equip" id="stageEquipment"></div><div class="io"><div><small>输入概念</small><p id="input"></p></div><span>→</span><div><small>输出概念</small><p id="output"></p></div></div><div class="eqbox" id="equation" hidden></div><p id="principle"></p><a id="reactionLink" hidden href="./index.html">查看单反应演示</a><div class="callout">物流动画和导览进度是定性教学示意，不代表流量、产率、真实时间或实际操作条件。</div><div class="stage-nav"><button id="prev">上一阶段</button><button id="next">下一阶段</button></div></section>
+<section class="panel"><h2>课堂探究</h2><p id="question"></p><label class="param">导览速度 <output id="speedValue">1.0×</output><input id="speed" type="range" min=".5" max="2" step=".25" value="1"></label></section>
+<section class="panel"><h2>参考资料</h2><a id="source" target="_blank" rel="noopener noreferrer"></a><p class="caption">流程为基于公开资料的原创教学概括，设备和物料路径经过简化，不是工业工艺设计或现场操作指南。</p></section></aside>
+</main><script type="module" src="./src/process-app.mjs"></script></body></html>

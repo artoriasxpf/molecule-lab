@@ -1,0 +1,91 @@
+# id|册次|主题|名称|方程式|场景|知识点|现象说明
+chloride-precip|必修1|卤素|氯离子检验|AgNO3 + NaCl → AgCl + NaNO3|precip|离子反应与沉淀|白色氯化银沉淀；旁观离子不参与净离子反应。
+bromide-precip|必修1|卤素|溴离子检验|AgNO3 + KBr → AgBr + KNO3|precip|卤化银|浅黄色沉淀。
+iodide-precip|必修1|卤素|碘离子检验|AgNO3 + KI → AgI + KNO3|precip|卤化银|黄色沉淀。
+halogen-br|必修1|卤素|氯置换溴|Cl2 + 2KBr → 2KCl + Br2|symbol|卤素氧化性|溴的生成是总反应示意；仅概念观察。
+halogen-i|必修1|卤素|氯置换碘|Cl2 + 2KI → 2KCl + I2|symbol|卤素氧化性|碘的生成是总反应示意；仅概念观察。
+bromine-i|必修1|卤素|溴置换碘|Br2 + 2KI → 2KBr + I2|symbol|氧化还原|碘生成，比较氧化性。
+chlorine-water|必修1|卤素|氯与水的平衡|Cl2 + H2O ⇌ HCl + HClO|equilibrium|可逆反应|定性展示组成变化，不预测真实平衡。
+neutral|选必1|酸碱与水溶液|盐酸与氢氧化钠中和|HCl + NaOH → NaCl + H2O|neutral|酸碱中和|净反应为水合氢离子与氢氧根生成水；不将示意进度当成 pH。
+neutral-h2so4|必修1|离子反应|硫酸与氢氧化钠中和|H2SO4 + 2NaOH → Na2SO4 + 2H2O|neutral|酸碱中和|化学计量关系。
+barium-sulfate|必修1|硫|硫酸根检验|BaCl2 + Na2SO4 → BaSO4 + 2NaCl|precip|离子反应|白色硫酸钡沉淀。
+sulfur-oxide|必修1|硫|硫氧化|S + O2 → SO2|symbol|氧化还原|概念示意；不提供实际操作条件。
+sulfur-trioxide|必修1|硫|二氧化硫氧化平衡|2SO2 + O2 ⇌ 2SO3|industrial|可逆反应|工业流程的反应核心；不提供工况。
+sulfuric|必修1|硫|三氧化硫与水总反应|SO3 + H2O → H2SO4|symbol|化合反应|方程式层面的总反应，并非工业吸收步骤。
+sulfur-base|必修1|硫|二氧化硫与碱总反应|SO2 + 2NaOH → Na2SO3 + H2O|symbol|酸性氧化物|足量碱条件下的总反应。
+ammonium|必修1|氮|铵根与氢氧根总反应|NH4Cl + NaOH → NaCl + NH3 + H2O|symbol|铵盐性质|概念展示，不提供有害气体制取步骤。
+ammonia|选必1|平衡与化工|合成氨|N2 + 3H2 ⇌ 2NH3|industrial|化学平衡|可逆总反应；示意进度不是平衡预测。
+ammonia-water|必修1|氮|氨在水中的平衡|NH3 + H2O ⇌ NH4+ + OH-|equilibrium|弱碱电离|氨在水中的电离平衡。
+nitrogen-oxide|必修1|氮|一氧化氮氧化|2NO + O2 → 2NO2|symbol|氧化还原|概念示意，不提供有害气体操作条件。
+nitrogen-dioxide|必修1|氮|二氧化氮与水总反应|3NO2 + H2O → 2HNO3 + NO|symbol|氧化还原|概念展示，不提供实际操作条件。
+hydrate|必修1|硫|硫酸铜晶体失去结晶水|CuSO4·5H2O → CuSO4 + 5H2O|solid|晶体与结晶水|蓝色晶体与无水硫酸铜的差异。
+magnesium|必修2|金属|镁与氧气|2Mg + O2 → 2MgO|solid|金属氧化|白色氧化镁；不模拟实际点火。
+aluminum|必修2|金属|铝与氧气|4Al + 3O2 → 2Al2O3|solid|金属氧化|氧化铝保护层概念。
+iron-oxygen|必修2|金属|铁与氧气|3Fe + 2O2 → Fe3O4|solid|金属氧化|特定总反应，不等同于自然锈蚀。
+copper-oxygen|必修2|金属|铜与氧气|2Cu + O2 → 2CuO|solid|金属氧化|生成黑色氧化铜。
+iron-copper|必修2|金属|铁置换铜|Fe + CuSO4 → FeSO4 + Cu|solid|金属活动性|铜的析出，溶液颜色随组成变化。
+zinc-copper|必修2|金属|锌置换铜|Zn + CuSO4 → ZnSO4 + Cu|solid|金属活动性|红色铜析出。
+zinc-acid|必修2|金属|锌与酸|Zn + 2HCl → ZnCl2 + H2|gas|金属活动性|氢气形成；虚拟示意。
+magnesium-acid|必修2|金属|镁与酸|Mg + 2HCl → MgCl2 + H2|gas|金属活动性|氢气形成；虚拟示意。
+iron-acid|必修2|金属|铁与酸|Fe + 2HCl → FeCl2 + H2|gas|金属活动性|亚铁盐与氢气生成。
+al-oxide-acid|必修2|金属|氧化铝与酸|Al2O3 + 6HCl → 2AlCl3 + 3H2O|solid|两性氧化物|酸性环境中的总反应。
+al-hydroxide-acid|必修2|金属|氢氧化铝与酸|Al(OH)3 + 3HCl → AlCl3 + 3H2O|solid|两性氢氧化物|沉淀消耗。
+al-hydroxide-base|必修2|金属|氢氧化铝与碱|Al(OH)3 + NaOH → NaAlO2 + 2H2O|solid|两性氢氧化物|传统总式简写；水溶液铝酸根常表示为四羟基合铝酸根。
+al-precip|必修2|金属|氢氧化铝沉淀|AlCl3 + 3NaOH → Al(OH)3 + 3NaCl|precip|两性氢氧化物|白色胶状沉淀；过量碱可使其溶解。
+iron2-precip|必修2|金属|氢氧化亚铁沉淀|FeSO4 + 2NaOH → Fe(OH)2 + Na2SO4|precip|铁的价态|新生沉淀易受空气氧化，颜色随氧化变化。
+iron3-precip|必修2|金属|氢氧化铁沉淀|FeCl3 + 3NaOH → Fe(OH)3 + 3NaCl|precip|铁的价态|红褐色沉淀。
+iron2-oxidation|必修2|金属|氢氧化亚铁氧化|4Fe(OH)2 + O2 + 2H2O → 4Fe(OH)3|solid|铁的价态|沉淀向红褐色转变的总反应。
+copper-precip|必修2|金属|氢氧化铜沉淀|CuSO4 + 2NaOH → Cu(OH)2 + Na2SO4|precip|离子反应|蓝色沉淀。
+copper-decomp|必修2|金属|氢氧化铜分解|Cu(OH)2 → CuO + H2O|solid|分解反应|蓝色固体转变为黑色氧化铜。
+carbonate-acid|必修2|金属|碳酸钙与酸|CaCO3 + 2HCl → CaCl2 + CO2 + H2O|gas|碳酸盐|产生二氧化碳气泡。
+carbonate-sodium|必修2|金属|碳酸钠与酸总反应|Na2CO3 + 2HCl → 2NaCl + CO2 + H2O|gas|碳酸盐|足量酸时的总反应。
+bicarbonate|必修2|金属|碳酸氢钠与酸|NaHCO3 + HCl → NaCl + CO2 + H2O|gas|碳酸氢盐|气泡形成。
+bicarbonate-heat|必修2|金属|碳酸氢钠分解|2NaHCO3 → Na2CO3 + CO2 + H2O|solid|热分解|产物组成示意。
+lime|必修2|金属|二氧化碳与石灰水|CO2 + Ca(OH)2 → CaCO3 + H2O|precip|碳酸盐|适量二氧化碳下白色沉淀。
+lime-excess|必修2|金属|碳酸钙与过量二氧化碳|CaCO3 + CO2 + H2O → Ca(HCO3)2|solid|沉淀溶解|生成水溶性碳酸氢钙。
+lime-decomp|必修2|金属|碳酸钙分解|CaCO3 ⇌ CaO + CO2|industrial|化工与平衡|分解方向和碳酸盐循环；不预测真实工况。
+peroxide|必修2|速率与能量|过氧化氢分解|2H2O2 → 2H2O + O2|gas|分解与催化|气泡生成；归一化速率用于示意。
+water-electro|选必1|电化学|水电解|2H2O → 2H2 + O2|electro|电解和电荷守恒|气体计量比 2:1；不展示实操参数。
+zinc-cell|选必1|电化学|锌铜原电池总反应|Zn + CuSO4 → ZnSO4 + Cu|galvanic|原电池|总反应与普通置换相同，但电子经外电路。
+copper-electro|选必1|电化学|铜盐电解总反应|2CuSO4 + 2H2O → 2Cu + O2 + 2H2SO4|electro|电解|惰性电极理想总反应，实际条件需另行分析。
+water-ion|选必1|酸碱与水溶液|水的自电离|H2O ⇌ H+ + OH-|equilibrium|水的电离|H+ 为水合氢离子的简写；不计算真实浓度。
+acetic-ion|选必1|酸碱与水溶液|乙酸电离|CH3COOH ⇌ H+ + CH3COO-|equilibrium|弱酸|可逆总式；不预测 pH。
+ammonium-hydrolysis|选必1|酸碱与水溶液|铵根水解|NH4+ + H2O ⇌ NH3 + H3O+|equilibrium|盐类水解|酸性来源的定性示意。
+acetate-hydrolysis|选必1|酸碱与水溶液|乙酸根水解|CH3COO- + H2O ⇌ CH3COOH + OH-|equilibrium|盐类水解|碱性来源的定性示意。
+silver-equilibrium|选必1|酸碱与水溶液|氯化银沉淀溶解平衡|AgCl ⇌ Ag+ + Cl-|equilibrium|溶度积|显示可逆总反应；不计算真实溶解度。
+barium-equilibrium|选必1|酸碱与水溶液|硫酸钡沉淀溶解平衡|BaSO4 ⇌ Ba^2+ + SO4^2-|equilibrium|溶度积|难溶平衡示意。
+iron-complex|选必2|物质结构|铁离子与硫氰酸根配位|Fe^3+ + SCN- ⇌ FeSCN^2+|equilibrium|配位与平衡|红色络合物的一步简写，实际可有多个配合物。
+methane|必修2|有机化学|甲烷完全氧化|CH4 + 2O2 → CO2 + 2H2O|organic|烷烃氧化|总反应与原子守恒；不模拟点火。
+ethylene-water|必修2|有机化学|乙烯与水加成|C2H4 + H2O → C2H5OH|organic|加成反应|展示总式，不展示具体操作条件。
+ethylene-hydrogen|选必3|烃与卤代烃|乙烯加氢|C2H4 + H2 → C2H6|organic|加成反应|碳碳双键转变为单键。
+ethylene-bromine|必修2|有机化学|乙烯与溴加成|C2H4 + Br2 → C2H4Br2|organic|加成反应|溴的颜色变化，概念示意。
+ethanol-oxidation|必修2|有机化学|乙醇氧化为乙醛|2C2H5OH + O2 → 2CH3CHO + 2H2O|organic|醇的氧化|官能团变化的总式。
+ethanol-combustion|必修2|有机化学|乙醇完全氧化|C2H5OH + 3O2 → 2CO2 + 3H2O|organic|醇的氧化|总反应与原子守恒。
+ester|必修2|有机化学|乙酸与乙醇酯化|CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O|organic|酯化与平衡|可逆总式；不预测真实平衡。
+ester-hydrolysis|选必3|含氧衍生物|乙酸乙酯碱性水解|CH3COOC2H5 + NaOH → CH3COONa + C2H5OH|organic|酯水解|碱性水解总式。
+ethanol-elimination|选必3|含氧衍生物|乙醇消去|C2H5OH → C2H4 + H2O|organic|消去反应|总反应，未展示机理。
+ethanol-sodium|选必3|含氧衍生物|乙醇与钠总反应|2C2H5OH + 2Na → 2C2H5ONa + H2|symbol|醇羟基|仅总反应示意。
+aldehyde-acid|选必3|含氧衍生物|乙醛氧化为乙酸|2CH3CHO + O2 → 2CH3COOH|organic|醛的氧化|醛基转化为羧基。
+acetic-carbonate|必修2|有机化学|乙酸与碳酸钠|2CH3COOH + Na2CO3 → 2CH3COONa + CO2 + H2O|gas|羧酸的酸性|产生二氧化碳。
+phenol-base|选必3|含氧衍生物|苯酚与氢氧化钠|C6H5OH + NaOH → C6H5ONa + H2O|neutral|酚的酸性|酚羟基的弱酸性。
+glucose|必修2|生物大分子|葡萄糖完全氧化|C6H12O6 + 6O2 → 6CO2 + 6H2O|organic|能量转化|总反应，不等同于生命代谢的逐步机理。
+fermentation|选必3|生物大分子|葡萄糖发酵总反应|C6H12O6 → 2C2H5OH + 2CO2|organic|发酵|总反应示意。
+sucrose|必修2|生物大分子|蔗糖水解|C12H22O11 + H2O → C6H12O6 + C6H12O6|organic|糖类水解|两个 C6H12O6 分别为葡萄糖与果糖，分子式相同而结构不同。
+sodium-oxidation|必修2|金属|钠与氧气总反应|4Na + O2 → 2Na2O|symbol|金属氧化|特定总反应，不代表所有氧化条件。
+sodium-water|必修2|金属|钠与水总反应|2Na + 2H2O → 2NaOH + H2|symbol|金属活动性|仅概念式，禁止实际操作示范。
+calcium-oxide|必修2|金属|氧化钙与水|CaO + H2O → Ca(OH)2|solid|化合与能量|总式和放热方向。
+calcium-precip|选必1|酸碱与水溶液|碳酸钙沉淀|CaCl2 + Na2CO3 → CaCO3 + 2NaCl|precip|沉淀反应|白色碳酸钙。
+magnesium-precip|必修2|金属|氢氧化镁沉淀|MgCl2 + 2NaOH → Mg(OH)2 + 2NaCl|precip|离子反应|白色沉淀。
+copper-oxide|必修2|金属|氧化铜与酸|CuO + 2HCl → CuCl2 + H2O|solid|碱性氧化物|黑色氧化铜消耗，铜盐生成。
+iron-reduction|必修2|金属|氧化铁还原总反应|Fe2O3 + 3CO → 2Fe + 3CO2|industrial|金属冶炼|仅总反应示意，不提供实际操作条件。
+iron-oxidation|必修2|金属|亚铁离子氧化|2FeCl2 + Cl2 → 2FeCl3|symbol|氧化还原|价态变化总式。
+iron-reaction|必修2|金属|铁与铁盐反应|Fe + 2FeCl3 → 3FeCl2|symbol|氧化还原|归中反应。
+acid-carbonate-ion|选必1|酸碱与水溶液|碳酸根与氢离子|CO3^2- + 2H+ → CO2 + H2O|gas|离子方程式|气体生成。
+neutral-ion|选必1|酸碱与水溶液|中和离子方程式|H+ + OH- → H2O|neutral|离子方程式|水合氢离子的简写。
+silver-ion|选必1|酸碱与水溶液|氯化银沉淀离子方程式|Ag+ + Cl- → AgCl|precip|离子方程式|白色沉淀。
+barium-ion|选必1|酸碱与水溶液|硫酸钡沉淀离子方程式|Ba^2+ + SO4^2- → BaSO4|precip|离子方程式|白色沉淀。
+chloride-hydrolysis|选必3|烃与卤代烃|氯乙烷水解|C2H5Cl + NaOH → C2H5OH + NaCl|organic|取代反应|总反应，区分消去。
+chloride-eliminate|选必3|烃与卤代烃|氯乙烷消去|C2H5Cl + NaOH → C2H4 + NaCl + H2O|organic|消去反应|总反应，区分取代。
+benzene-h|选必3|烃与卤代烃|苯加氢|C6H6 + 3H2 → C6H12|organic|芳香烃|环状结构由不饱和转向饱和；不展示实际操作条件。
+phenol-bromine|选必3|含氧衍生物|苯酚与溴取代|C6H5OH + 3Br2 → C6H2Br3OH + 3HBr|symbol|芳香取代|仅概念式，白色产物示意。
+glucose-fermentation|选必3|生物大分子|乳酸发酵总式|C6H12O6 → 2C3H6O3|organic|生物大分子|简化代谢总式。
