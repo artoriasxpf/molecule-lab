@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>海水提溴 · MOL 工业课堂</title>
+<link rel="stylesheet" href="./bromine.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="../index.html"><span class="mark">m·</span>MOL</a>
+<nav><a href="../index.html">分子探索</a><a href="./index.html">化学反应</a><a href="./process.html" aria-current="page">工业工艺</a></nav>
+<div class="tools"><select aria-label="切换工业主题" id="topics"></select><button id="full" aria-label="全屏展示" title="全屏展示"></button></div>
+</header>
+<main>
+<section class="ocean" aria-label="海水提溴三维流程">
+<canvas id="coast" aria-hidden="true"></canvas>
+<div class="title"><h1>海水提溴</h1><p>溴元素的形态变化　<span>Br⁻</span> → <b>Br₂</b> → <span>Br⁻</span> → <b>Br₂</b></p></div>
+<div id="plant"></div><div id="pins"></div>
+<div class="viewbar"><button id="home">全景</button><button id="near">聚焦</button><button id="cut" aria-pressed="false">剖视</button><button id="tags" aria-label="切换标注" aria-pressed="true" title="切换标注"></button></div>
+<div id="hint" hidden></div>
+<div class="console">
+<button id="prev" aria-label="上一步" title="上一步"></button>
+<button id="play" title="播放导览"></button>
+<button id="next" aria-label="下一步" title="下一步"></button>
+<span id="position"></span><input aria-label="演示进度" type="range" min="0" max="700" value="0" id="seek">
+<select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="reset" aria-label="重置演示" title="重置演示"></button>
+</div>
+</section>
+<section class="lesson">
+<div id="readout" aria-live="polite"><strong id="act"></strong><span id="kind"></span><p id="why"></p><button id="question">为什么要氧化两次？</button></div>
+<div id="chapters"></div>
+<p class="note">课堂示意 · 蓝紫色用于区分含 Br⁻ 的溶液，橙色表示溶解的 Br₂，深红棕色表示液溴。装置与流量均为示意。</p>
+</section>
+</main>
+<dialog id="explain"><button id="close" aria-label="关闭">×</button><h2>为什么要氧化两次？</h2>
+<p>第一次氧化让海水中的 Br⁻ 变成易挥发的 Br₂，便于借助空气把溴从大量海水中分离出来。</p>
+<p>吸收时，SO₂ 将 Br₂ 还原成 Br⁻，使溴集中在较少的吸收液中。要得到单质溴，就要把富集液中的 Br⁻ 再氧化一次。</p>
+<p>比较两个氧化槽，反应式相同，进入设备的含溴溶液浓度不同。</p>
+<small>课堂示意图简化了装置和物流。颜色用于辨识物种，播放速度不对应反应速率。氯气、二氧化硫和溴具有危险性，请勿照图操作。</small>
+<a href="https://4college.ed.ac.uk/as/min/bromine.php" target="_blank" rel="noopener">教学参考 · 爱丁堡大学 ↗</a></dialog>
+<script type="module" src="./src/bromine.mjs"></script>
+</body></html>
