@@ -1,3 +1,4 @@
+import {bromine} from './bromine.mjs';
 // Original teaching summaries; stage order is conceptual, not an engineering flowsheet.
 const S=(id,title,kind,input,output,principle,equation='',reactionId='')=>({id,title,kind,input,output,principle,equation,reactionId});
 const E=(from,to,label,type='main')=>({from,to,label,type});
@@ -5,13 +6,7 @@ const P=(id,name,category,keywords,summary,stages,edges,question,source)=>({id,n
 const catalysis={title:'Chemistry LibreTexts · 工业催化示例',url:'https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Supplemental_Modules_and_Websites_%28Inorganic_Chemistry%29/Catalysis/Examples/Examples_of_Catalysis/2._Examples_of_Catalysis_in_the_Inorganic_Chemical_Industry'};
 const metals={title:'OpenStax · 代表性金属的制备',url:'https://openstax.org/books/chemistry-2e/pages/18-2-occurrence-and-preparation-of-the-representative-metals'};
 export const processes=[
-P('bromine','海水提溴','海洋资源',['溴','Br2','Br-','卤素','海水'],'从含溴离子的水体认识氧化还原、相间分离与资源回收。此为历史海水提溴路线的概念教学，不是装置操作流程。',[
- S('raw','含溴资源','tank','含溴离子的盐水','含溴原料','海水及部分盐卤中含有溴离子；资源回收需要从混合体系中分离目标物种。'),
- S('oxidation','氧化转化','reactor','含溴离子的原料','含单质溴的混合体系','溴元素从 −1 价转为 0 价，是失电子的氧化过程。用半反应表达价态变化。','2Br⁻ → Br₂ + 2e⁻'),
- S('separation','相间分离','column','含溴混合体系','富溴中间物流','物质的挥发性及相间分配差异可用于类别分离。这里将具体回收环节合并成概念模块。'),
- S('refine','产品分离','separator','富溴中间物流','溴产品与剩余物流','工业分离与精制需要控制物种的纯度，并对含卤余物流进行专业处理。'),
- S('product','产品与回收','tank','分离所得溴','溴产品','深红棕色单质溴具有危险性。模型只呈现资源去向，不提供工业操作参数。')
-],[E('raw','oxidation','含溴原料'),E('oxidation','separation','含溴体系'),E('separation','refine','富溴物流'),E('refine','product','目标产品')],'为何要同时考虑氧化还原和分离，而不能只看一个反应方程式？',{title:'npj Clean Water · 海水浓缩液资源回收综述',url:'https://www.nature.com/articles/s41545-022-00153-6'}),
+bromine,
 P('magnesium','海水提镁','海洋资源',['镁','Mg','MgCl2','海水'],'以海水资源为起点，认识沉淀分离、化合物转化和电解冶金。',[
  S('raw','含镁原料','tank','含 Mg²⁺ 的水体','含镁原料','海水中的镁以离子形式存在，不是金属镁。'),
  S('precip','选择性沉淀','clarifier','含 Mg²⁺ 的体系','含镁沉淀','难溶氢氧化物的生成体现离子反应；沉淀与母液可以分离。','Mg²⁺ + 2OH⁻ → Mg(OH)₂'),
