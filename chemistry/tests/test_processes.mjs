@@ -13,4 +13,12 @@ for(const p of processes){
  const levels=new Map([...nodes].map(n=>[n,0]));for(let i=0;i<nodes.size;i++)for(const e of p.edges)if(e.type!=='recycle')levels.set(e.to,Math.max(levels.get(e.to),levels.get(e.from)+1));assert(Math.max(...levels.values())<nodes.size,p.id+' cycle outside recycle');
 }
 assert.equal(findProcesses('Br2')[0].id,'bromine');assert.equal(findProcesses('海水提镁')[0].id,'magnesium');assert.equal(findProcesses('甲醇')[0].id,'methanol');assert.equal(findProcesses('无匹配主题').length,0);
-assert.equal(count,50);console.log('PASS:',processes.length,'themes,',count,'stages,',edges,'connections, graph reachability and search.');
+assert.equal(count,49);console.log('PASS:',processes.length,'themes,',count,'stages,',edges,'connections, graph reachability and search.');
+import {lessons,stops} from '../src/data/bromine.mjs';
+assert.equal(edges,41);
+assert.deepEqual(stops.map(s=>s.stage),[0,1,2,2,3,3,3]);
+assert.deepEqual(lessons.map(l=>l.equation),['','Cl₂ + 2Br⁻ → Br₂ + 2Cl⁻','Br₂ + SO₂ + 2H₂O → 4H⁺ + 2Br⁻ + SO₄²⁻','Cl₂ + 2Br⁻ → Br₂ + 2Cl⁻']);
+assert.match(stops[0].formula,/pH ≈ 3\.5/);
+assert.deepEqual(stops.map(s=>s.kind),['条件准备','化学变化','物理变化','化学变化','化学变化','物理变化','物理分离']);
+for(const s of stops)if(s.kind==='化学变化')assert.equal(s.formula,lessons[s.stage].equation);
+console.log('PASS: bromine lesson, four chapters, seven stops and oxidation/absorption equations.');
