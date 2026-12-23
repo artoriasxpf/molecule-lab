@@ -8,7 +8,9 @@
 |---|---|---|
 | 分子探索（原首页） | `index.html` | 13 类有机物结构及原有交互 |
 | 化学反应 | `chemistry/index.html` | 90 条候选配平反应、定性宏观/微观演示、进度及计量图表 |
-| 工业工艺 | `chemistry/process.html` | 10 个工业主题、50 个概念阶段、42 条物流连接、40 个 Three.js 组件 |
+| 工业工艺 | `chemistry/process.html` | 10 个工业主题、49 个概念阶段、41 条阶段间连接、40 个 Three.js 组件 |
+
+打开 `chemistry/bromine.html` 可直接进入海水提溴课堂。按 1–4 跳到相应阶段，方向键逐台浏览七台设备，页面未选中控件时空格播放或暂停。可拖动旋转、滚轮缩放和切换剖视。数据位于 `chemistry/src/data/bromine.mjs`。
 
 工业工艺覆盖海水提溴、海水提镁、合成氨、工业制硫酸、工业制硝酸、氯碱工业、高炉炼铁、工业炼铝、石油分馏与裂化、CO₂ 加氢合成甲醇。来源及概念阶段见 [工业主题清单](chemistry/PROCESS-CATALOG.md)，反应列表见 [反应候选清单](chemistry/REACTION-CATALOG.md)。
 
@@ -80,3 +82,7 @@ scripts/check_data.js      数据一致性检查
 - `chemistry/vendor/`：本地 Three.js 及 MIT 许可证；运行网站无需网络。
 
 仿真开发测试需要 Node 可解析 Three.js（与内置版本一致，可在开发环境临时安装 `three@0.188.0`）。运行 `node chemistry/tests/test_models.mjs`、`node chemistry/tests/test_processes.mjs`；静态网站日常使用不需要安装依赖。
+
+### 导出海水提溴单文件
+
+在开发环境安装 `esbuild@0.28.2` 后，运行 `node scripts/export_bromine.mjs`。生成的 `bromine-classroom.html` 内含三维引擎、模型、样式与数据，可离线双击使用。完整站点仍可直接部署至 GitHub Pages。
